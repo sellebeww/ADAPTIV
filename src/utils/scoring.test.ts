@@ -3,6 +3,7 @@ import type { RubricDimensionScore } from '../types/adaptiv';
 import {
   RUBRIC_DIMENSIONS,
   calculateAdaptationIndex,
+  suggestIndependenceScore,
   computeSessionResult,
   describeResult,
   getAdaptationLevel,
@@ -224,12 +225,36 @@ describe('computeSessionResult', () => {
     }
   });
 
-  // Karakterisasi perilaku saat ini, belum diubah. Lihat docs/AUDIT.md.
-  it('KNOWN ISSUE: daftar skor kosong menghasilkan NaN pada selisih transfer dan kalibrasi', () => {
+  it('daftar skor kosong tidak menghasilkan NaN', () => {
     const r = computeSessionResult([], 3.5, 3, 'bahan');
     expect(r.adaptationIndex).toBe(0);
-    expect(Number.isNaN(r.transferGap)).toBe(true);
-    expect(Number.isNaN(r.calibration)).toBe(true);
+    expect(r.transferGap).toBe(3.5);
+    expect(Number.isNaN(r.calibration)).toBe(false);
+  });
+
+  it('skor dan keyakinan di luar rentang dijepit ke 0-4 dan 1-5', () => {
+    const wild = ['prediksi', 'penyesuaian', 'hasil', 'kemandirian', 'evaluasi'].map((key) => ({ key, label: key, weight: 0.2, score: 9 })) as never;
+    expect(calculateAdaptationIndex(wild)).toBe(100);
+    expect(computeSessionResult(wild, 3.5, 99, 'bahan').calibration).toBe(0);
+    const neg = (wild as { score: number }[]).map((s) => ({ ...s, score: -5 })) as never;
+    expect(calculateAdaptationIndex(neg)).toBe(0);
+  });
+});
+
+describe('suggestIndependenceScore', () => {
+  const hints = [
+    { id: 'h1', penalty: 0.2 },
+    { id: 'h2', penalty: 0.4 },
+    { id: 'h3', penalty: 0.8 }
+  ];
+  it.each([
+    [[], 4],
+    [['h1'], 3],
+    [['h1', 'h2'], 2],
+    [['h3'], 1],
+    [['h1', 'h2', 'h3'], 0]
+  ])('petunjuk %j -> %i', (opened, expected) => {
+    expect(suggestIndependenceScore(hints, opened as string[])).toBe(expected);
   });
 });
 

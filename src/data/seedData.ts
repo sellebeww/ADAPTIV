@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AbilityPassport, AdaptationLevel, AssessmentSession, BaseTask, Competency, HistoricalSessionRecord, TaskVariation, User } from '../types/adaptiv';
+import type { AbilityPassport, AdaptationLevel, AssessmentSession, BaseTask, Competency, HistoricalSessionRecord, TaskVariation, User } from '../types/adaptiv';
 import { computeSessionResult } from '../utils/scoring';
 
 export const CURRENT_INSTITUTION = {

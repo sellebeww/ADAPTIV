@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AbilityPassport } from '../types/adaptiv';
-import { Candidate, SEED_CANDIDATES, SEED_USERS } from '../data/seedData';
+import type { AbilityPassport } from '../types/adaptiv';
+import { type Candidate, SEED_CANDIDATES, SEED_USERS } from '../data/seedData';
 
 /** Public verification link; resolved in-app by the `?verifikasi=` route. */
 export const verifyUrl = (publicCode: string) =>

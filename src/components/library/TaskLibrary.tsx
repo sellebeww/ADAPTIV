@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
-import { ChangeCategory, TaskVariation } from '../../types/adaptiv';
+import type React from 'react';
+import { useEffect, useState } from 'react';
+import type { ChangeCategory, TaskVariation } from '../../types/adaptiv';
 import { SEED_BASE_TASK, SEED_VARIATION_A, SEED_VARIATION_B } from '../../data/seedData';
 import {
   BookOpen,
@@ -236,7 +237,7 @@ export const TaskLibrary: React.FC = () => {
                 </div>
               ))}
             </dl>
-            <button onClick={() => setModalOpen(true)} className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white text-[#2A38B8] hover:bg-[#EEF2FF] text-sm font-bold transition-colors shadow-xs">
+            <button type="button" onClick={() => setModalOpen(true)} className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white text-[#2A38B8] hover:bg-[#EEF2FF] text-sm font-bold transition-colors shadow-xs">
               <Plus className="w-4 h-4" />
               Tambah Variasi Baru
             </button>
@@ -250,7 +251,7 @@ export const TaskLibrary: React.FC = () => {
           const on = v.id === selectedId;
           const color = ACCENTS[idx % ACCENTS.length];
           return (
-            <button
+            <button type="button"
               key={v.id}
               role="tab"
               aria-selected={on}

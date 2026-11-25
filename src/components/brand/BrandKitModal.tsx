@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import type React from 'react';
+import { useState, useEffect } from 'react';
 import {
   X,
   Download,
@@ -173,7 +174,7 @@ export const BrandKitModal: React.FC<BrandKitModalProps> = ({ isOpen, onClose })
               </p>
             </div>
           </div>
-          <button
+          <button type="button"
             onClick={onClose}
             autoFocus
             aria-label="Tutup"
@@ -192,7 +193,7 @@ export const BrandKitModal: React.FC<BrandKitModalProps> = ({ isOpen, onClose })
               <span className="text-sm font-semibold text-[#0F1B4A]">Mode Pratinjau Latar Belakang:</span>
             </div>
             <div className="flex items-center gap-2">
-              <button
+              <button type="button"
                 onClick={() => setPreviewBg('transparent')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                   previewBg === 'transparent'
@@ -202,7 +203,7 @@ export const BrandKitModal: React.FC<BrandKitModalProps> = ({ isOpen, onClose })
               >
                 Transparansi (Grid)
               </button>
-              <button
+              <button type="button"
                 onClick={() => setPreviewBg('light')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                   previewBg === 'light'
@@ -212,7 +213,7 @@ export const BrandKitModal: React.FC<BrandKitModalProps> = ({ isOpen, onClose })
               >
                 Latar Putih (#FFF)
               </button>
-              <button
+              <button type="button"
                 onClick={() => setPreviewBg('dark')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                   previewBg === 'dark'
@@ -324,7 +325,7 @@ export const BrandKitModal: React.FC<BrandKitModalProps> = ({ isOpen, onClose })
               {brandColors.map((c) => {
                 const isCopied = copiedColor === c.hex;
                 return (
-                  <button
+                  <button type="button"
                     key={c.hex}
                     onClick={() => handleCopyColor(c.hex)}
                     className="text-left p-3.5 rounded-2xl border border-[#E3E8F8] hover:border-[#3F55F0] hover:shadow-md transition-all group relative bg-white"
@@ -382,7 +383,7 @@ export const BrandKitModal: React.FC<BrandKitModalProps> = ({ isOpen, onClose })
           <div className="text-xs text-[#5B6585]">
             Tersimpan di sistem: <code className="font-mono text-[#0F1B4A]">/public/brand/</code>
           </div>
-          <button
+          <button type="button"
             onClick={onClose}
             className="px-5 py-2 rounded-xl bg-[#0F1B4A] hover:bg-[#1E2888] text-white text-xs font-semibold transition-colors"
           >

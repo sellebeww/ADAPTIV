@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { AdaptationLevel, ChangeCategory, RubricDimensionScore, SessionResult } from '../types/adaptiv';
+import type { AdaptationLevel, ChangeCategory, RubricDimensionScore, SessionResult } from '../types/adaptiv';
 
 export const RUBRIC_DIMENSIONS: {
   key: 'prediksi' | 'penyesuaian' | 'hasil' | 'kemandirian' | 'evaluasi';
@@ -73,8 +73,26 @@ export const RUBRIC_DIMENSIONS: {
   }
 ];
 
+/** Skor tugas dasar acuan. Model data belum menilai tugas dasar secara terpisah, jadi ini baseline tetap (lihat docs/AUDIT.md). */
+export const BASE_TASK_SCORE = 3.5;
+
+const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
+
+/**
+ * Saran skor Kemandirian (0-4) dari total penalti petunjuk yang dibuka.
+ * Penilai tetap bisa menimpanya; ini hanya nilai awal agar penalti petunjuk tidak diabaikan.
+ */
+export function suggestIndependenceScore(hints: { id: string; penalty: number }[], openedIds: string[]): number {
+  const total = Math.round(hints.filter((h) => openedIds.includes(h.id)).reduce((sum, h) => sum + h.penalty, 0) * 100) / 100;
+  if (total <= 0) return 4;
+  if (total <= 0.2) return 3;
+  if (total <= 0.6) return 2;
+  if (total <= 1.0) return 1;
+  return 0;
+}
+
 export function calculateAdaptationIndex(scores: RubricDimensionScore[]): number {
-  const scoreMap = new Map(scores.map(s => [s.key, s.score]));
+  const scoreMap = new Map(scores.map(s => [s.key, clamp(s.score, 0, 4)]));
   
   const p = scoreMap.get('prediksi') ?? 0;
   const k = scoreMap.get('penyesuaian') ?? 0;
@@ -105,11 +123,13 @@ export function computeSessionResult(
   const level = getAdaptationLevel(adaptationIndex);
 
   // Transfer Gap = base score - variation score (scale 0-4 average)
-  const averageVariationScore = scores.reduce((sum, s) => sum + s.score, 0) / scores.length;
+  const averageVariationScore = scores.length
+    ? scores.reduce((sum, s) => sum + clamp(s.score, 0, 4), 0) / scores.length
+    : 0;
   const transferGap = Math.round((baseTaskScore - averageVariationScore) * 10) / 10;
 
   // Self-calibration = confidence (1-5 mapped to 0-4) - actual performance (0-4)
-  const normalizedConfidence = ((confidenceRating - 1) / 4) * 4;
+  const normalizedConfidence = ((clamp(confidenceRating, 1, 5) - 1) / 4) * 4;
   const calibration = Math.round((normalizedConfidence - averageVariationScore) * 10) / 10;
 
   const strengths: string[] = [];

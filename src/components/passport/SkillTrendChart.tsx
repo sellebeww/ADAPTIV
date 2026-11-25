@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -16,7 +17,7 @@ import {
   Legend,
   ReferenceLine,
 } from 'recharts';
-import { HistoricalSessionRecord } from '../../types/adaptiv';
+import type { HistoricalSessionRecord } from '../../types/adaptiv';
 import {
   TrendingUp,
   ArrowUpRight,
@@ -34,9 +35,59 @@ interface SkillTrendChartProps {
   currentSessionScore?: number;
 }
 
+// Custom Recharts Tooltip
+const CustomTooltip = ({ active, payload, viewMode }: { active?: boolean; payload?: { payload: Record<string, string | number> }[]; viewMode: string }) => {
+  if (active && payload?.length) {
+    const data = payload[0].payload;
+    return (
+      <div className="p-3.5 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-[#E3E8F8] text-xs space-y-2 min-w-[220px]">
+        <div className="flex items-center justify-between border-b border-[#E3E8F8] pb-1.5">
+          <span className="font-bold text-[#0F1B4A]">{data.sessionCode}</span>
+          <span className="text-xs text-[#5B6585]">{data.name}</span>
+        </div>
+        <div>
+          <div className="font-bold text-[#0F1B4A] text-xs line-clamp-1">{data.fullName}</div>
+          <div className="text-xs text-[#5B6585]">{data.variationType}</div>
+        </div>
+        
+        <div className="p-2 rounded-xl bg-[#F6F8FF] border border-[#E3E8F8] space-y-1">
+          <div className="flex justify-between items-center">
+            <span className="text-xs text-[#5B6585]">Indeks Adaptasi:</span>
+            <span className="font-mono font-bold text-[#3F55F0] text-sm">
+              {data.adaptationIndex} / 100
+            </span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span className="text-xs text-[#5B6585]">Tingkat:</span>
+            <span className="font-semibold text-emerald-700 text-xs">
+              {data.level}
+            </span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span className="text-xs text-[#5B6585]">Selisih Transfer:</span>
+            <span className="font-mono font-bold text-[#0F1B4A] text-xs">
+              {data.transferGap}
+            </span>
+          </div>
+        </div>
+
+        {viewMode === 'dimensions' && (
+          <div className="grid grid-cols-2 gap-1 text-xs pt-1">
+            <div className="text-[#8B5CF6]">Prediksi: {data.prediksi}/4</div>
+            <div className="text-[#10B981]">Penyesuaian: {data.penyesuaian}/4</div>
+            <div className="text-[#F59E0B]">Hasil: {data.hasil}/4</div>
+            <div className="text-[#06B6D4]">Kemandirian: {data.kemandirian}/4</div>
+            <div className="text-[#EC4899] col-span-2">Evaluasi Diri: {data.evaluasi}/4</div>
+          </div>
+        )}
+      </div>
+    );
+  }
+  return null;
+};
+
 export const SkillTrendChart: React.FC<SkillTrendChartProps> = ({
-  sessionHistory = [],
-  currentSessionScore
+  sessionHistory = []
 }) => {
   // Chart View Options: 'ia_overall' | 'dimensions' | 'transfer_gap'
   const [viewMode, setViewMode] = useState<'ia_overall' | 'dimensions' | 'transfer_gap'>('ia_overall');
@@ -88,56 +139,6 @@ export const SkillTrendChart: React.FC<SkillTrendChartProps> = ({
 
   const activeSessionDetail = sessionHistory.find((s) => s.id === selectedSessionId) || latestSession;
 
-  // Custom Recharts Tooltip
-  const CustomTooltip = ({ active, payload }: any) => {
-    if (active && payload && payload.length) {
-      const data = payload[0].payload;
-      return (
-        <div className="p-3.5 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-[#E3E8F8] text-xs space-y-2 min-w-[220px]">
-          <div className="flex items-center justify-between border-b border-[#E3E8F8] pb-1.5">
-            <span className="font-bold text-[#0F1B4A]">{data.sessionCode}</span>
-            <span className="text-xs text-[#5B6585]">{data.name}</span>
-          </div>
-          <div>
-            <div className="font-bold text-[#0F1B4A] text-xs line-clamp-1">{data.fullName}</div>
-            <div className="text-xs text-[#5B6585]">{data.variationType}</div>
-          </div>
-          
-          <div className="p-2 rounded-xl bg-[#F6F8FF] border border-[#E3E8F8] space-y-1">
-            <div className="flex justify-between items-center">
-              <span className="text-xs text-[#5B6585]">Indeks Adaptasi:</span>
-              <span className="font-mono font-bold text-[#3F55F0] text-sm">
-                {data.adaptationIndex} / 100
-              </span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-xs text-[#5B6585]">Tingkat:</span>
-              <span className="font-semibold text-emerald-700 text-xs">
-                {data.level}
-              </span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-xs text-[#5B6585]">Selisih Transfer:</span>
-              <span className="font-mono font-bold text-[#0F1B4A] text-xs">
-                {data.transferGap}
-              </span>
-            </div>
-          </div>
-
-          {viewMode === 'dimensions' && (
-            <div className="grid grid-cols-2 gap-1 text-xs pt-1">
-              <div className="text-[#8B5CF6]">Prediksi: {data.prediksi}/4</div>
-              <div className="text-[#10B981]">Penyesuaian: {data.penyesuaian}/4</div>
-              <div className="text-[#F59E0B]">Hasil: {data.hasil}/4</div>
-              <div className="text-[#06B6D4]">Kemandirian: {data.kemandirian}/4</div>
-              <div className="text-[#EC4899] col-span-2">Evaluasi Diri: {data.evaluasi}/4</div>
-            </div>
-          )}
-        </div>
-      );
-    }
-    return null;
-  };
 
   return (
     <div className="space-y-5 p-5 sm:p-7 rounded-3xl bg-white border border-[#E3E8F8] shadow-xs">
@@ -161,7 +162,7 @@ export const SkillTrendChart: React.FC<SkillTrendChartProps> = ({
 
         {/* Chart View Modes */}
         <div role="group" aria-label="Jenis grafik" className="flex flex-wrap items-center gap-1.5 p-1 bg-[#F6F8FF] rounded-xl border border-[#E3E8F8] self-start lg:self-auto">
-          <button
+          <button type="button"
             onClick={() => setViewMode('ia_overall')}
             aria-pressed={viewMode === 'ia_overall'}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
@@ -172,7 +173,7 @@ export const SkillTrendChart: React.FC<SkillTrendChartProps> = ({
           >
             Indeks Adaptasi (IA)
           </button>
-          <button
+          <button type="button"
             onClick={() => setViewMode('dimensions')}
             aria-pressed={viewMode === 'dimensions'}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
@@ -183,7 +184,7 @@ export const SkillTrendChart: React.FC<SkillTrendChartProps> = ({
           >
             5 Sub-Dimensi (0-4)
           </button>
-          <button
+          <button type="button"
             onClick={() => setViewMode('transfer_gap')}
             aria-pressed={viewMode === 'transfer_gap'}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
@@ -299,7 +300,7 @@ export const SkillTrendChart: React.FC<SkillTrendChartProps> = ({
                 axisLine={{ stroke: '#E3E8F8' }}
                 ticks={[40, 55, 70, 85, 100]}
               />
-              <Tooltip content={<CustomTooltip />} />
+              <Tooltip content={<CustomTooltip viewMode={viewMode} />} />
               <ReferenceLine 
                 y={70} 
                 stroke="#10B981" 
@@ -347,7 +348,7 @@ export const SkillTrendChart: React.FC<SkillTrendChartProps> = ({
                 axisLine={{ stroke: '#E3E8F8' }}
                 ticks={[0, 1, 2, 3, 4]}
               />
-              <Tooltip content={<CustomTooltip />} />
+              <Tooltip content={<CustomTooltip viewMode={viewMode} />} />
               <Legend 
                 wrapperStyle={{ fontSize: 11, paddingTop: 10 }} 
                 iconType="circle"
@@ -382,7 +383,7 @@ export const SkillTrendChart: React.FC<SkillTrendChartProps> = ({
                 axisLine={{ stroke: '#E3E8F8' }}
                 ticks={[0, 0.5, 1.0, 1.5, 2.0]}
               />
-              <Tooltip content={<CustomTooltip />} />
+              <Tooltip content={<CustomTooltip viewMode={viewMode} />} />
               <ReferenceLine 
                 y={0.5} 
                 stroke="#10B981" 
@@ -475,7 +476,7 @@ export const SkillTrendChart: React.FC<SkillTrendChartProps> = ({
           {sessionHistory.map((sess) => {
             const isSelected = sess.id === activeSessionDetail.id;
             return (
-              <button
+              <button type="button"
                 key={sess.id}
                 onClick={() => setSelectedSessionId(sess.id)}
                 aria-pressed={isSelected}

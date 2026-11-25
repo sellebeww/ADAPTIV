@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, improve/safe-quality]
+    branches: [main]
   pull_request:
 
 permissions:
@@ -26,8 +26,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Skrip "lint" saat ini hanya alias typecheck (tsc --noEmit), jadi cukup dijalankan sekali.
       - run: npm run typecheck
+      - run: npm run lint
       - run: npm test
       - run: npm run build
 
@@ -48,3 +48,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # Gagal bila ada gulir horizontal pada lebar 320 sampai 1920 px.
       - run: npm run check:layout
+      # Alur utama: sesi penuh, penalti petunjuk, paspor, verifikasi, label data contoh.
+      - run: npm run test:e2e

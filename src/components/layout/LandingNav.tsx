@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { Logo } from '../brand/Logo';
@@ -29,10 +30,12 @@ export const LandingNav: React.FC<LandingNavProps> = ({ onEnterDemo }) => {
   useEffect(() => {
     const els = LINKS.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
       { rootMargin: '-35% 0px -60% 0px' }
     );
-    els.forEach((el) => io.observe(el));
+    for (const el of els) io.observe(el);
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -92,20 +95,20 @@ export const LandingNav: React.FC<LandingNavProps> = ({ onEnterDemo }) => {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-2.5">
-          <button
+          <button type="button"
             onClick={() => onEnterDemo('sesi')}
             className="hidden sm:inline-flex px-5 py-2 rounded-full border border-[#2455F0]/60 text-[#2455F0] text-xs font-bold hover:bg-[#2455F0] hover:text-white transition-colors"
           >
             Masuk
           </button>
-          <button
+          <button type="button"
             onClick={() => onEnterDemo('sesi')}
             className="group inline-flex items-center gap-1.5 whitespace-nowrap px-3 sm:px-5 py-2.5 rounded-full bg-[#2455F0] hover:bg-[#1E3FC4] text-white text-xs font-bold shadow-md shadow-[#2455F0]/25 transition-colors"
           >
             Mulai Sekarang
             <ArrowRight className="hidden sm:block w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
           </button>
-          <button
+          <button type="button"
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={open}
@@ -140,7 +143,7 @@ export const LandingNav: React.FC<LandingNavProps> = ({ onEnterDemo }) => {
                   {l.label}
                 </a>
               ))}
-              <button
+              <button type="button"
                 onClick={() => {
                   setOpen(false);
                   onEnterDemo('sesi');

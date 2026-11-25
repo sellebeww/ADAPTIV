@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import { Building2, Filter, CheckCircle2, Send, ExternalLink } from 'lucide-react';
 import { SEED_CANDIDATES } from '../../data/seedData';
 
@@ -65,7 +66,7 @@ export const IndustryPortal: React.FC<{ onSelectPassport: (candidateId: string) 
             </div>
             <div className="flex items-center gap-2 overflow-x-auto">
               {['all', 'Mahir', 'Cakap', 'Berkembang'].map((lvl) => (
-                <button
+                <button type="button"
                   key={lvl}
                   onClick={() => setFilterLevel(lvl)}
                   aria-pressed={filterLevel === lvl}
@@ -109,7 +110,7 @@ export const IndustryPortal: React.FC<{ onSelectPassport: (candidateId: string) 
                       {c.iaScore} <span className="text-xs font-normal text-[#5B6585]">/ 100</span>
                     </div>
                   </div>
-                  <button
+                  <button type="button"
                     onClick={() => onSelectPassport(c.id)}
                     className="px-4 py-2.5 rounded-xl bg-[#3F55F0] hover:bg-[#2A38B8] text-white text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-2xs"
                   >

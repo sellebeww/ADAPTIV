@@ -7,7 +7,7 @@ const PORT = 4179;
 const BASE = `http://127.0.0.1:${PORT}/`;
 const WIDTHS = [320, 360, 390, 480, 768, 1024, 1280, 1440, 1920];
 
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], {
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], {
   stdio: 'ignore',
 });
 const stop = () => server.kill();

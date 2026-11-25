@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { UserRole, AssessmentSession as SessionType, AbilityPassport } from './types/adaptiv';
+import type { UserRole, AssessmentSession as SessionType, AbilityPassport } from './types/adaptiv';
 import {
   INITIAL_COMPLETED_SESSION,
   INITIAL_ABILITY_PASSPORT,
@@ -16,12 +16,12 @@ import { findPassportByCode, passportForCandidate } from './utils/passports';
 import { VerificationView } from './components/passport/VerificationView';
 import { CompanyProfile } from './components/company/CompanyProfile';
 import { Navbar } from './components/layout/Navbar';
-import { BrandKitModal } from './components/brand/BrandKitModal';
-import { AssessmentSession } from './components/assessment/AssessmentSession';
-import { PassportView } from './components/passport/PassportView';
-import { TaskLibrary } from './components/library/TaskLibrary';
-import { IndustryPortal } from './components/industry/IndustryPortal';
-import { InstitutionDashboard } from './components/admin/InstitutionDashboard';
+const BrandKitModal = lazy(() => import('./components/brand/BrandKitModal').then((m) => ({ default: m.BrandKitModal })));
+const AssessmentSession = lazy(() => import('./components/assessment/AssessmentSession').then((m) => ({ default: m.AssessmentSession })));
+const PassportView = lazy(() => import('./components/passport/PassportView').then((m) => ({ default: m.PassportView })));
+const TaskLibrary = lazy(() => import('./components/library/TaskLibrary').then((m) => ({ default: m.TaskLibrary })));
+const IndustryPortal = lazy(() => import('./components/industry/IndustryPortal').then((m) => ({ default: m.IndustryPortal })));
+const InstitutionDashboard = lazy(() => import('./components/admin/InstitutionDashboard').then((m) => ({ default: m.InstitutionDashboard })));
 import { Logo } from './components/brand/Logo';
 import {
   Palette,
@@ -211,7 +211,7 @@ export default function App() {
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <button
+                <button type="button"
                   onClick={() => setIsBrandKitOpen(true)}
                   className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0F1B4A] hover:bg-[#1E2888] text-white text-xs font-semibold transition-all shadow-xs"
                 >
@@ -232,6 +232,7 @@ export default function App() {
                 exit={{ opacity: 0, y: -6, transition: { duration: 0.15 } }}
                 transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
               >
+                <Suspense fallback={<div role="status" className="py-24 text-center text-sm text-[#5B6585]">Memuat…</div>}>
                 {activeTab === 'sesi' && (
                   <AssessmentSession
                     key={sessionKey}
@@ -265,6 +266,7 @@ export default function App() {
                 )}
 
                 {activeTab === 'admin' && <InstitutionDashboard />}
+                </Suspense>
               </motion.div>
             </AnimatePresence>
 
@@ -282,7 +284,7 @@ export default function App() {
               </div>
 
               <div className="flex items-center gap-4 text-xs font-semibold text-[#5B6585]">
-                <button
+                <button type="button"
                   onClick={handleBackToCompanyProfile}
                   className="hover:text-[#3F55F0] transition-colors flex items-center gap-1.5 font-bold text-[#0F1B4A]"
                 >
@@ -290,7 +292,7 @@ export default function App() {
                   Kembali ke Company Profile
                 </button>
                 <span className="text-[#E3E8F8]">•</span>
-                <button
+                <button type="button"
                   onClick={() => setIsBrandKitOpen(true)}
                   className="hover:text-[#3F55F0] transition-colors flex items-center gap-1.5"
                 >
@@ -305,10 +307,11 @@ export default function App() {
       )}
 
       {/* Brand Kit & Logo Studio Modal (accessible in both views) */}
-      <BrandKitModal
-        isOpen={isBrandKitOpen}
-        onClose={() => setIsBrandKitOpen(false)}
-      />
+      {isBrandKitOpen && (
+        <Suspense fallback={null}>
+          <BrandKitModal isOpen onClose={() => setIsBrandKitOpen(false)} />
+        </Suspense>
+      )}
 
     </div>
   );

@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import { Zap, Info, Power } from 'lucide-react';
 
 /** Kabel dengan warna aktif; saat dialiri arus, titik putih bergerak mengikuti arah arus. */
@@ -52,7 +53,6 @@ interface CircuitVisualizerProps {
 }
 
 export const CircuitVisualizer: React.FC<CircuitVisualizerProps> = ({
-  mode = 'interactive',
   initialState = 'base'
 }) => {
   const [circuitType, setCircuitType] = useState<'base' | 'variation'>(initialState);
@@ -94,7 +94,7 @@ export const CircuitVisualizer: React.FC<CircuitVisualizerProps> = ({
 
         {/* Mode Switcher Tabs */}
         <div className="flex items-center gap-1.5 p-1 bg-[#F6F8FF] rounded-xl border border-[#E3E8F8]">
-          <button
+          <button type="button"
             onClick={() => setCircuitType('base')}
             aria-pressed={circuitType === 'base'}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
@@ -105,7 +105,7 @@ export const CircuitVisualizer: React.FC<CircuitVisualizerProps> = ({
           >
             Sirkuit Dasar
           </button>
-          <button
+          <button type="button"
             onClick={() => setCircuitType('variation')}
             aria-pressed={circuitType === 'variation'}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${
@@ -123,7 +123,7 @@ export const CircuitVisualizer: React.FC<CircuitVisualizerProps> = ({
       {/* Interactive Controls Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-[#F6F8FF] rounded-2xl border border-[#E3E8F8] text-xs">
         <div className="flex items-center gap-2">
-          <button
+          <button type="button"
             onClick={() => setPowerOn(!powerOn)}
             aria-pressed={powerOn}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold transition-all ${
@@ -146,7 +146,7 @@ export const CircuitVisualizer: React.FC<CircuitVisualizerProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
-          <button
+          <button type="button"
             onClick={() => setSwitch1On(!switch1On)}
             className="px-2.5 py-1 rounded-lg bg-white border border-[#E3E8F8] font-semibold text-[#0F1B4A] hover:border-[#3F55F0] transition-colors"
           >
@@ -156,7 +156,7 @@ export const CircuitVisualizer: React.FC<CircuitVisualizerProps> = ({
           </button>
 
           {circuitType === 'variation' && (
-            <button
+            <button type="button"
               onClick={() => setSwitch2On(!switch2On)}
               className="px-2.5 py-1 rounded-lg bg-white border border-[#E3E8F8] font-semibold text-[#0F1B4A] hover:border-[#3F55F0] transition-colors"
             >

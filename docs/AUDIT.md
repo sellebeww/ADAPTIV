@@ -72,3 +72,18 @@ Catatan: stepper 8 fase memakai wadah gulir horizontal sendiri (`min-w-260`) di 
 - `CustomTooltip` di `SkillTrendChart` memakai `any`, dan didefinisikan di dalam komponen sehingga dibuat ulang tiap render.
 - README lama menyebut "0 pelanggaran axe" dan "tidak ada overflow di 390, 768, 1440 px". Klaim 360 px sebelumnya salah (lihat bagian 3).
 - `DECISIONS.md` menyebut "8 fase" sedangkan README menyebut "7 fase"; kode memakai fase 0 sampai 7 (delapan langkah, tujuh setelah persiapan).
+
+## Pembaruan (branch improve/portfolio-polish)
+
+- **Bundle:** enam tampilan berat dimuat malas; chunk awal 981 kB menjadi 450 kB, peringatan Vite hilang.
+- **Lint:** ESLint tidak dipakai karena typescript-eslint belum mendukung TypeScript 7 (peer `<6.1`). Dipakai Biome; 77 tombol tanpa `type` diberi `type="button"`, `any` dan komponen yang dibuat ulang tiap render (`CustomTooltip`, `RoleNotice`) dirapikan. Aturan a11y yang sengaja dimatikan (autofocus dialog, tabindex wadah gulir, role eksplisit, klik latar modal) ada di `biome.json`.
+- **Dasbor lembaga:** angka Kappa, korelasi, dan N kini diberi label "data contoh" di layar, CSV, dan laporan.
+- **check:layout:** server preview dijalankan lewat binary Vite lokal (bukan `npx`), supaya tidak bergantung jaringan.
+- **`AssessmentSession.tsx`** (1.180 baris) dipecah: state dan handler ke `useAssessmentFlow.ts`, satu komponen per fase di `phases/`, plus `PhaseStepper`, `HintModal`, `RoleNotice`. Dijaga oleh `npm run test:e2e` (9 langkah) dan `check:layout`; JSX tiap fase dipindah apa adanya.
+- **Keputusan rumus (dulu butir 1-6 bagian 1):**
+  - Skor di luar 0-4 dan keyakinan di luar 1-5 kini dijepit; daftar skor kosong tidak lagi menghasilkan `NaN` (tes baru).
+  - Penalti petunjuk: skor Kemandirian terisi otomatis dari petunjuk yang dibuka (`suggestIndependenceScore`: 0 petunjuk = 4, hanya level 1 = 3, penalti total sampai 0,6 = 2, sampai 1,0 = 1, selebihnya 0). Penilai bisa menimpa.
+  - Selisih transfer dan kalibrasi tetap memakai rata-rata lima dimensi tanpa bobot: dipertahankan sebagai definisi sederhana yang transparan, bukan klaim psikometrik.
+  - Skor tugas dasar 3,5 dijadikan konstanta `BASE_TASK_SCORE` karena tugas dasar belum dinilai terpisah.
+  - `weakestCategory` tetap kategori variasi sesi itu (satu sesi, belum ada agregasi); ambang IA 70 pada grafik tren dibiarkan.
+- Masih butuh keputusan pemilik: butir 7-10 bagian 1 (dasar ambang 70, validitas dasbor, verifikasi berbasis tanda tangan/backend, model data paspor).

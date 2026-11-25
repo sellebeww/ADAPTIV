@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useRef, useState } from 'react';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   motion,
   AnimatePresence,
@@ -289,14 +290,14 @@ export const CompanyProfile: React.FC<CompanyProfileProps> = ({ onEnterDemo, onO
               custom={2}
               className="flex flex-wrap gap-3"
             >
-              <button
+              <button type="button"
                 onClick={() => onEnterDemo('sesi')}
                 className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#2455F0] hover:bg-[#1E3FC4] text-white text-sm font-bold shadow-lg shadow-[#2455F0]/30 transition-all hover:-translate-y-0.5 active:scale-95"
               >
                 Mulai Penilaian
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
-              <button
+              <button type="button"
                 onClick={() => onEnterDemo('sesi')}
                 className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/80 border border-[#2455F0]/50 text-[#2455F0] text-sm font-bold hover:bg-white transition-all hover:-translate-y-0.5 active:scale-95"
               >
@@ -418,7 +419,7 @@ export const CompanyProfile: React.FC<CompanyProfileProps> = ({ onEnterDemo, onO
           </div>
 
           <div aria-hidden className="hidden lg:flex lg:col-span-1 justify-center">
-            <svg viewBox="0 0 80 40" className="w-20 text-[#7C8FF0]">
+            <svg viewBox="0 0 80 40" aria-hidden="true" className="w-20 text-[#7C8FF0]">
               <motion.path
                 d="M2 32 C 22 4, 52 4, 74 20 M74 20 L64 18 M74 20 L68 29"
                 fill="none"
@@ -499,7 +500,7 @@ export const CompanyProfile: React.FC<CompanyProfileProps> = ({ onEnterDemo, onO
           <p className="text-sm text-[#3B4670] leading-relaxed">
             Dinilai dari 5 dimensi utama dengan bobot berbeda, dan digabung menjadi <b>Indeks Adaptasi (IA)</b> 0–100.
           </p>
-          <button
+          <button type="button"
             onClick={() => onEnterDemo('sesi')}
             className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#2455F0] text-[#2455F0] text-sm font-bold hover:bg-[#2455F0] hover:text-white transition-colors"
           >
@@ -692,7 +693,7 @@ export const CompanyProfile: React.FC<CompanyProfileProps> = ({ onEnterDemo, onO
             const open = openFaq === i;
             return (
               <Reveal key={f.q} index={i} className="rounded-2xl bg-white border border-[#E3E8F8] overflow-hidden shadow-sm">
-                <button
+                <button type="button"
                   onClick={() => setOpenFaq(open ? null : i)}
                   aria-expanded={open}
                   className="w-full flex items-center justify-between gap-4 p-5 text-left text-sm font-bold hover:bg-[#F6F8FF] transition-colors"
@@ -738,7 +739,7 @@ export const CompanyProfile: React.FC<CompanyProfileProps> = ({ onEnterDemo, onO
               Mulai sekarang dan jadilah bagian dari pendidikan vokasi yang lebih adaptif.
             </p>
           </div>
-          <button
+          <button type="button"
             onClick={() => onEnterDemo('sesi')}
             className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-[#2455F0] text-sm font-bold shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all"
           >
@@ -752,7 +753,7 @@ export const CompanyProfile: React.FC<CompanyProfileProps> = ({ onEnterDemo, onO
       <footer className="border-t border-[#E3E8F8] bg-white/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5B6585]">
           <p>© 2026 Adaptiv. Hak cipta dilindungi undang-undang.</p>
-          <button onClick={onOpenBrandKit} className="font-semibold text-[#2455F0] hover:underline">
+          <button type="button" onClick={onOpenBrandKit} className="font-semibold text-[#2455F0] hover:underline">
             Unduh Brand Kit
           </button>
         </div>

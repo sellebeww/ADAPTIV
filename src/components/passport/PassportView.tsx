@@ -3,10 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { verifyUrl } from '../../utils/passports';
-import { AbilityPassport, HistoricalSessionRecord } from '../../types/adaptiv';
+import type { AbilityPassport, HistoricalSessionRecord } from '../../types/adaptiv';
 import { Logo } from '../brand/Logo';
 import { SkillTrendChart } from './SkillTrendChart';
 import {
@@ -93,7 +94,7 @@ export const PassportView: React.FC<PassportViewProps> = ({
   return (
     <div className="space-y-6">
       
-      <button
+      <button type="button"
         onClick={onBackToSession}
         className="print:hidden inline-flex items-center gap-1.5 text-xs font-semibold text-[#3F55F0] hover:underline"
       >
@@ -118,14 +119,14 @@ export const PassportView: React.FC<PassportViewProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
-          <button
+          <button type="button"
             onClick={handleCopyLink}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E3E8F8] hover:border-[#3F55F0] bg-white text-xs font-semibold text-[#0F1B4A] transition-colors"
           >
             {copiedLink ? <CheckCircle2 className="w-3.5 h-3.5 text-green-600" /> : <Share2 className="w-3.5 h-3.5 text-[#5B6585]" />}
             {copiedLink ? 'Tersalin' : 'Bagikan Tautan'}
           </button>
-          <button
+          <button type="button"
             onClick={handlePrint}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3F55F0] hover:bg-[#2A38B8] text-white text-xs font-semibold transition-all shadow-xs"
           >

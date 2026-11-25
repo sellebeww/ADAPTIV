@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import { downloadText, toCsv, escapeHtml } from '../../utils/download';
 import { CURRENT_INSTITUTION } from '../../data/seedData';
 import {
@@ -35,6 +36,8 @@ const STATS = [
   ['Korelasi Kinerja Lapangan', 'r = 0.79']
 ];
 
+const SAMPLE_NOTE = 'Data contoh untuk demonstrasi, bukan hasil pengukuran. Jangan dibaca sebagai bukti validitas.';
+
 export const InstitutionDashboard: React.FC = () => {
   const [done, setDone] = useState<'csv' | 'laporan' | null>(null);
   const flash = (k: 'csv' | 'laporan') => {
@@ -47,6 +50,7 @@ export const InstitutionDashboard: React.FC = () => {
       'adaptiv-rekap-lembaga.csv',
       toCsv([
         ['Bagian', 'Nama', 'Nilai', 'Keterangan'],
+        ['Catatan', SAMPLE_NOTE, '', ''],
         ...STATS.map(([k, v]) => ['Ringkasan', k, v, '']),
         ...DISTRIBUTION.map((d) => ['Distribusi Tingkat Adaptasi', d.label, d.count, `${d.pct}%`]),
         ...CHALLENGES.map((c) => ['Kategori Variasi Menantang', c.category, c.failureRate, c.note])
@@ -60,7 +64,7 @@ export const InstitutionDashboard: React.FC = () => {
     const rows = (items: string[][]) => items.map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('');
     const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Laporan Akreditasi Vokasi</title>
 <style>body{font:14px/1.6 system-ui,sans-serif;color:#0F1B4A;max-width:780px;margin:40px auto;padding:0 20px}h1{font-size:22px;margin:0}h2{font-size:15px;margin:28px 0 8px;color:#2A38B8}p.m{color:#5B6585;margin:4px 0 0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #E3E8F8;padding:8px 10px;text-align:left}th{background:#F6F8FF}@media print{body{margin:0}}</style></head><body>
-<h1>Laporan Akreditasi Vokasi</h1><p class="m">${escapeHtml(CURRENT_INSTITUTION.name)} · NPSN ${escapeHtml(String(CURRENT_INSTITUTION.npsn))}</p>
+<h1>Laporan Akreditasi Vokasi</h1><p class="m"><strong>${escapeHtml(SAMPLE_NOTE)}</strong></p><p class="m">${escapeHtml(CURRENT_INSTITUTION.name)} · NPSN ${escapeHtml(String(CURRENT_INSTITUTION.npsn))}</p>
 <h2>Ringkasan Validitas Penilaian</h2><table><tr><th>Indikator</th><th>Nilai</th></tr>${rows(STATS)}</table>
 <h2>Distribusi Tingkat Adaptasi Siswa (N = 142)</h2><table><tr><th>Tingkat</th><th>Siswa</th><th>Persentase</th></tr>${rows(DISTRIBUTION.map((d) => [d.label, String(d.count), `${d.pct}%`]))}</table>
 <h2>Kategori Variasi Paling Menantang</h2><table><tr><th>Kategori</th><th>Tingkat Gagal</th><th>Catatan</th></tr>${rows(CHALLENGES.map((c) => [c.category, c.failureRate, c.note]))}</table>
@@ -89,14 +93,17 @@ export const InstitutionDashboard: React.FC = () => {
           <p className="text-xs text-[#5B6585] mt-0.5">
             Analitik Validitas Penilaian, Kesepakatan Antar-Penilai, &amp; Distribusi Indeks Adaptasi Siswa.
           </p>
+          <p role="note" className="mt-2 inline-block rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-semibold text-amber-900">
+            {SAMPLE_NOTE}
+          </p>
         </div>
 
         <div className="flex items-center gap-2" aria-live="polite">
-          <button onClick={exportCsv} className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl border border-[#E3E8F8] hover:border-[#3F55F0] bg-white text-xs font-semibold text-[#0F1B4A] transition-colors shadow-2xs">
+          <button type="button" onClick={exportCsv} className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl border border-[#E3E8F8] hover:border-[#3F55F0] bg-white text-xs font-semibold text-[#0F1B4A] transition-colors shadow-2xs">
             {done === 'csv' ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Download className="w-3.5 h-3.5 text-[#5B6585]" />}
             {done === 'csv' ? 'Terunduh' : 'Ekspor CSV'}
           </button>
-          <button onClick={exportReport} className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#3F55F0] hover:bg-[#2A38B8] text-white text-xs font-semibold transition-colors shadow-xs">
+          <button type="button" onClick={exportReport} className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#3F55F0] hover:bg-[#2A38B8] text-white text-xs font-semibold transition-colors shadow-xs">
             {done === 'laporan' ? <Check className="w-3.5 h-3.5" /> : <FileSpreadsheet className="w-3.5 h-3.5" />}
             {done === 'laporan' ? 'Terunduh' : 'Laporan Akreditasi Vokasi'}
           </button>

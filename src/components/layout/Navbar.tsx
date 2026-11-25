@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useRef, useEffect } from 'react';
-import { UserRole } from '../../types/adaptiv';
+import type React from 'react';
+import { useState, useRef, useEffect } from 'react';
+import type { UserRole } from '../../types/adaptiv';
 import { Logo } from '../brand/Logo';
 import { LandingNav } from './LandingNav';
 import {
@@ -118,7 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           
           {/* Brand Logo */}
           <div className="flex items-center gap-6 min-w-0">
-            <button
+            <button type="button"
               onClick={() => {
                 if (viewMode === 'demo') onBackToCompanyProfile();
               }}
@@ -133,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               
               {/* Dropdown 1: Metodologi & Riset */}
               <div className="relative">
-                <button
+                <button type="button"
                   onClick={() => setOpenDropdown(openDropdown === 'metodologi' ? null : 'metodologi')}
                   className={`inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all ${
                     openDropdown === 'metodologi'
@@ -159,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </div>
                       
                       <div className="grid grid-cols-1 gap-1.5 mt-1">
-                        <button
+                        <button type="button"
                           onClick={() => {
                             setOpenDropdown(null);
                             onEnterDemo('sesi');
@@ -180,7 +181,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           </div>
                         </button>
 
-                        <button
+                        <button type="button"
                           onClick={() => {
                             setOpenDropdown(null);
                             onEnterDemo('sesi');
@@ -200,7 +201,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           </div>
                         </button>
 
-                        <button
+                        <button type="button"
                           onClick={() => {
                             setOpenDropdown(null);
                             onEnterDemo('pustaka');
@@ -228,7 +229,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {/* Dropdown 2: Solusi Vokasi & Paspor */}
               <div className="relative">
-                <button
+                <button type="button"
                   onClick={() => setOpenDropdown(openDropdown === 'solusi' ? null : 'solusi')}
                   className={`inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all ${
                     openDropdown === 'solusi'
@@ -254,7 +255,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </div>
 
                       <div className="grid grid-cols-1 gap-1.5 mt-1">
-                        <button
+                        <button type="button"
                           onClick={() => {
                             setOpenDropdown(null);
                             onEnterDemo('paspor');
@@ -275,7 +276,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           </div>
                         </button>
 
-                        <button
+                        <button type="button"
                           onClick={() => {
                             setOpenDropdown(null);
                             onEnterDemo('industri');
@@ -296,7 +297,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           </div>
                         </button>
 
-                        <button
+                        <button type="button"
                           onClick={() => {
                             setOpenDropdown(null);
                             onEnterDemo('admin');
@@ -324,7 +325,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {/* Dropdown 3: Kasus Lapangan */}
               <div className="relative">
-                <button
+                <button type="button"
                   onClick={() => setOpenDropdown(openDropdown === 'kasus' ? null : 'kasus')}
                   className={`inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all ${
                     openDropdown === 'kasus'
@@ -361,7 +362,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <p className="text-xs text-[#5B6585] leading-relaxed">
                           Siswa merakit saklar tunggal dasar, lalu kondisi diubah menjadi saklar tukar (2 titik kendali) sesuai standar PUIL 2020.
                         </p>
-                        <button
+                        <button type="button"
                           onClick={() => {
                             setOpenDropdown(null);
                             onEnterDemo('sesi');
@@ -380,7 +381,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {/* Demo Tabs Link (Only visible in Demo mode) */}
               {viewMode === 'demo' && (
                 <div className="flex items-center gap-1 pl-2 border-l border-[#E3E8F8]">
-                  <button
+                  <button type="button"
                     onClick={() => onTabChange('sesi')}
                     className={`whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                       activeTab === 'sesi' ? 'bg-[#3F55F0] text-white shadow-2xs' : 'text-[#5B6585] hover:text-[#0F1B4A]'
@@ -388,7 +389,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     Sesi Uji
                   </button>
-                  <button
+                  <button type="button"
                     onClick={() => onTabChange('paspor')}
                     className={`whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                       activeTab === 'paspor' ? 'bg-[#3F55F0] text-white shadow-2xs' : 'text-[#5B6585] hover:text-[#0F1B4A]'
@@ -396,7 +397,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     Paspor
                   </button>
-                  <button
+                  <button type="button"
                     onClick={() => onTabChange('pustaka')}
                     className={`whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                       activeTab === 'pustaka' ? 'bg-[#3F55F0] text-white shadow-2xs' : 'text-[#5B6585] hover:text-[#0F1B4A]'
@@ -415,7 +416,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             
             {/* View Mode Switcher Button */}
             {viewMode === 'demo' ? (
-              <button
+              <button type="button"
                 onClick={onBackToCompanyProfile}
                 className="inline-flex items-center gap-2 whitespace-nowrap px-3.5 sm:px-4 py-2.5 rounded-xl border border-[#3F55F0]/30 bg-[#3F55F0]/5 hover:bg-[#3F55F0]/10 hover:border-[#3F55F0] text-xs font-bold text-[#3F55F0] transition-all shadow-2xs group"
                 title="Kembali ke Halaman Company Profile"
@@ -425,7 +426,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span className="hidden sm:inline">Company Profile</span>
               </button>
             ) : (
-              <button
+              <button type="button"
                 onClick={() => onEnterDemo('sesi')}
                 className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-[#3F55F0] hover:bg-[#2A38B8] text-white text-xs font-bold transition-all shadow-md shadow-[#3F55F0]/20 hover:scale-[1.02] active:scale-95"
               >
@@ -464,7 +465,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     Ganti Simulasi Peran (RBAC)
                   </div>
                   {(Object.keys(roleConfig) as UserRole[]).map((r) => (
-                    <button
+                    <button type="button"
                       key={r}
                       aria-current={currentRole === r}
                       onClick={() => {
@@ -496,7 +497,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
 
             {/* Mobile Hamburger Toggle */}
-            <button
+            <button type="button"
               onClick={() => setIsMobileOpen(!isMobileOpen)}
               className="xl:hidden p-2 rounded-xl text-[#0F1B4A] hover:bg-[#F6F8FF] border border-[#E3E8F8] transition-colors"
               aria-label={isMobileOpen ? 'Tutup menu' : 'Buka menu'}
@@ -525,7 +526,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {/* Quick Actions */}
               <div className="flex gap-2">
                 {viewMode === 'demo' ? (
-                  <button
+                  <button type="button"
                     onClick={() => {
                       setIsMobileOpen(false);
                       onBackToCompanyProfile();
@@ -536,7 +537,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <span>Company Profile</span>
                   </button>
                 ) : (
-                  <button
+                  <button type="button"
                     onClick={() => {
                       setIsMobileOpen(false);
                       onEnterDemo('sesi');
@@ -547,7 +548,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 )}
-                <button
+                <button type="button"
                   onClick={() => {
                     setIsMobileOpen(false);
                     onOpenBrandKit();
@@ -564,7 +565,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span className="text-[11px] font-bold text-[#5B6585] uppercase tracking-wider block px-1">
                   Metodologi Penilaian
                 </span>
-                <button
+                <button type="button"
                   onClick={() => {
                     setIsMobileOpen(false);
                     onEnterDemo('sesi');
@@ -577,7 +578,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </span>
                   <ChevronRight className="w-3.5 h-3.5 text-[#5B6585]" />
                 </button>
-                <button
+                <button type="button"
                   onClick={() => {
                     setIsMobileOpen(false);
                     onEnterDemo('pustaka');
@@ -597,7 +598,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span className="text-[11px] font-bold text-[#5B6585] uppercase tracking-wider block px-1">
                   Solusi &amp; Output
                 </span>
-                <button
+                <button type="button"
                   onClick={() => {
                     setIsMobileOpen(false);
                     onEnterDemo('paspor');
@@ -610,7 +611,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </span>
                   <ChevronRight className="w-3.5 h-3.5 text-[#5B6585]" />
                 </button>
-                <button
+                <button type="button"
                   onClick={() => {
                     setIsMobileOpen(false);
                     onEnterDemo('industri');
@@ -623,7 +624,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </span>
                   <ChevronRight className="w-3.5 h-3.5 text-[#5B6585]" />
                 </button>
-                <button
+                <button type="button"
                   onClick={() => {
                     setIsMobileOpen(false);
                     onEnterDemo('admin');

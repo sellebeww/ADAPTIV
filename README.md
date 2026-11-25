@@ -58,7 +58,7 @@ Ganti peran langsung dari navbar untuk melihat sudut pandang **Siswa**, **Guru P
 
 ## Kualitas dan aksesibilitas
 
-- **Tes otomatis:** 37 tes untuk logika penilaian (`src/utils/scoring.ts`): bobot rubrik, Indeks Adaptasi, tingkat adaptasi, selisih transfer, kalibrasi, kasus tepi (tanpa jawaban, semua benar, semua salah), dan urutan acak dengan seed. CI menjalankan typecheck, tes, build, dan pemeriksaan layout.
+- **Tes otomatis:** 43 tes untuk logika penilaian (`src/utils/scoring.ts`): bobot rubrik, Indeks Adaptasi, tingkat adaptasi, selisih transfer, kalibrasi, kasus tepi (tanpa jawaban, semua benar, semua salah), dan urutan acak dengan seed. CI menjalankan typecheck, lint, tes, build, dan pemeriksaan layout.
 - **Aksesibilitas:** pemeriksaan otomatis axe-core (WCAG 2.1 A/AA) pada beranda, sesi uji, paspor, pustaka, portal industri, dasbor lembaga, dan verifikasi tidak menemukan pelanggaran. Grafik tren punya ringkasan teks dan tabel data, radar dan diagram sirkuit punya label teks, dan fokus keyboard terlihat. Deteksi otomatis tidak menggantikan uji dengan pembaca layar, yang belum dilakukan.
 - **Responsif:** tidak ada gulir horizontal pada halaman di lebar 320, 360, 390, 480, 768, 1024, 1280, 1440, dan 1920 px, mencakup beranda, verifikasi, semua fase sesi yang bisa dibuka, menu, pustaka, paspor, portal industri, dasbor lembaga, dan modal Brand Kit (`npm run check:layout`).
 - **Validasi:** prediksi dan refleksi tidak bisa dikunci dalam keadaan kosong, dan isian spasi saja ditolak di form variasi tugas.
@@ -68,7 +68,7 @@ Temuan audit dan keputusan yang belum diambil ada di [docs/AUDIT.md](docs/AUDIT.
 
 ## Menjalankan secara lokal
 
-Prasyarat: Node.js 22 (versi yang diuji di CI).
+Prasyarat: Node.js 22 atau 24 (22 diuji di CI). Node 25 tidak didukung Vitest 5 dan membuat `npm ci` gagal.
 
 ```bash
 npm install
@@ -79,11 +79,12 @@ npm run dev        # http://localhost:3000
 |---|---|
 | `npm run dev` | server pengembangan |
 | `npm run typecheck` | pemeriksaan tipe (`tsc --noEmit`, mode strict) |
-| `npm run lint` | saat ini alias `typecheck`; belum ada ESLint |
+| `npm run lint` | Biome (aturan recommended, termasuk aksesibilitas); 0 temuan |
 | `npm test` | tes unit (Vitest), zona waktu dikunci UTC |
 | `npm run test:watch` | tes dalam mode watch |
 | `npm run build` | build produksi ke `dist/` |
 | `npm run preview` | pratinjau hasil build |
+| `npm run test:e2e` | tes end-to-end alur utama (sesi penuh sebagai peserta lalu penilai, petunjuk, paspor, verifikasi); butuh `npm run build` dan Chromium |
 | `npm run check:layout` | memeriksa tidak ada gulir horizontal di 320 sampai 1920 px (butuh `npm run build` dan Chromium Playwright) |
 
 ### Tes
@@ -107,7 +108,11 @@ Adaptiv saat ini adalah prototipe demonstrasi, bukan instrumen yang sudah divali
 - Bobot rubrik, ambang tingkat, dan rumus IA adalah rancangan, belum diuji secara psikometrik (reliabilitas, validitas konstruk, atau norma). Tidak ada klaim bahwa IA memprediksi kinerja kerja.
 - Angka di dasbor lembaga (Kappa, korelasi kinerja lapangan, jumlah sesi, tingkat gagal per kategori) adalah data contoh yang ditulis langsung di kode, bukan hasil pengukuran.
 - "Verifikasi" paspor mencocokkan kode dengan data contoh di peramban. Belum ada tanda tangan digital, basis data, atau autentikasi, sehingga belum bisa dipercaya sebagai bukti kemampuan.
-- Skor rubrik diberikan manual oleh penilai; penalti petunjuk belum otomatis mengurangi skor Kemandirian, dan skor tugas dasar masih konstanta.
+- Skor rubrik diberikan oleh penilai. Skor Kemandirian terisi otomatis dari petunjuk yang dibuka (bisa ditimpa penilai), tetapi skor tugas dasar masih konstanta acuan 3,5 karena tugas dasar belum dinilai terpisah.
+
+## Performa
+
+Tampilan sesi, paspor, pustaka, portal industri, dasbor, dan Brand Kit dimuat malas (`React.lazy`). Bundle awal turun dari 981 kB (285 kB gzip) menjadi 450 kB (139 kB gzip); Recharts dan qrcode baru diunduh saat paspor dibuka.
 
 ## Data dan deployment
 
@@ -126,8 +131,9 @@ src/
   data/         data contoh (seed)
   types/        tipe TypeScript domain
   utils/        logika skor (+ tes), paspor, unduhan
+  components/assessment/  hook useAssessmentFlow + satu komponen per fase (phases/)
   test/         pembantu tes (PRNG ber-seed, setup zona waktu)
-scripts/        check-layout.mjs (pemeriksa gulir horizontal)
+scripts/        check-layout.mjs (gulir horizontal), e2e.mjs (alur utama)
 .github/        workflow CI
 public/         logo, ikon, dan foto
 docs/           dokumentasi, AUDIT.md, laporan audit lama, dan screenshot

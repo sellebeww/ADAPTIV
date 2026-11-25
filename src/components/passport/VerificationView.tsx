@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import type React from 'react';
 import { ArrowLeft, BadgeCheck, ShieldAlert } from 'lucide-react';
-import { AbilityPassport } from '../../types/adaptiv';
+import type { AbilityPassport } from '../../types/adaptiv';
 import { Logo } from '../brand/Logo';
 
 /** Public page opened by the passport QR code / `?verifikasi=CODE` link. */
@@ -53,7 +53,7 @@ export const VerificationView: React.FC<{ code: string; passport?: AbilityPasspo
         </div>
       )}
 
-      <button onClick={onClose} className="inline-flex items-center gap-2 text-sm font-semibold text-[#3F55F0] hover:underline">
+      <button type="button" onClick={onClose} className="inline-flex items-center gap-2 text-sm font-semibold text-[#3F55F0] hover:underline">
         <ArrowLeft className="w-4 h-4" />
         Kembali ke Adaptiv
       </button>

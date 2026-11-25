@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import type React from 'react';
 
 /** Wall switch plate; `rockers` = 1 (saklar biasa) or 2 (saklar tukar). */
 export const WallSwitch: React.FC<{ rockers?: 1 | 2; className?: string }> = ({ rockers = 1, className }) => {
